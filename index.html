@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ff4d7d" />
+    <title>Will you be my Valentine?</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <div class="floaters" aria-hidden="true"></div>
+    </div>
+
+    <main class="wrap">
+      <section class="card" role="region" aria-label="Valentine page">
+        <header class="top">
+          <div class="brand" aria-hidden="true">
+            <span class="heart">❤</span>
+            <span class="heart">❤</span>
+            <span class="heart">❤</span>
+          </div>
+          <button id="soundBtn" class="ghost" type="button" aria-pressed="false" title="Toggle sound">
+            Sound: Off
+          </button>
+        </header>
+
+        <!-- Intro -->
+        <div class="screen" data-screen="intro">
+          <p class="kicker">Hey you… yes, you.</p>
+          <h1 class="title">I made something sweet for you</h1>
+          <p class="subtitle">
+            Just one big question. No pressure… (tiny pressure).
+          </p>
+
+          <div class="fields" aria-label="Optional personalization">
+            <div class="field">
+              <label class="label" for="theirName">Their name (optional)</label>
+              <input id="theirName" class="input" type="text" inputmode="text" autocomplete="off" placeholder="e.g., Aditi" />
+            </div>
+            <div class="field">
+              <label class="label" for="yourName">Your name (optional)</label>
+              <input id="yourName" class="input" type="text" inputmode="text" autocomplete="off" placeholder="e.g., Ankit" />
+            </div>
+          </div>
+
+          <div class="ctaRow">
+            <button id="startBtn" class="btn primary" type="button">Open the question</button>
+          </div>
+
+          <p class="hint">Tip: If you try to say “No”… it might get shy.</p>
+        </div>
+
+        <!-- Big question -->
+        <div class="screen" data-screen="ask" hidden>
+          <p class="kicker">Okay… the moment I’ve been waiting for.</p>
+          <img id="askGif" class="gif" alt="Cute valentines gif" referrerpolicy="no-referrer" />
+          <h2 id="bigQuestion" class="title">Will you be my Valentine?</h2>
+
+          <div class="buttonStage" id="buttonStage" aria-label="Valentine choice area">
+            <button id="yesBtn" class="btn primary yes" type="button">Yes 💖</button>
+            <button id="noBtn" class="btn no" type="button">No</button>
+          </div>
+
+          <p class="tiny">
+            Your answer is safe with me. (But I’ll still be dramatically in love about it.)
+          </p>
+        </div>
+
+        <!-- Success -->
+        <div class="screen" data-screen="yes" hidden>
+          <h2 class="title">YAYYYYY! 💘</h2>
+          <img id="yesGif" class="gif yesGif" alt="Happy celebration gif" referrerpolicy="no-referrer" />
+          <p id="summary" class="subtitle"></p>
+
+          <div class="loveCard" role="note" aria-label="Love note">
+            <p class="loveLine">Official Valentine Certificate:</p>
+            <p id="certificate" class="certificate"></p>
+          </div>
+
+          <div class="ctaRow">
+            <button id="copyBtn" class="btn primary" type="button">Copy a cute message</button>
+            <button id="resetBtn" class="btn" type="button">Reset</button>
+          </div>
+
+          <p id="toast" class="toast" role="status" aria-live="polite"></p>
+
+          <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Made with Love <span class="footerHeart" aria-hidden="true">❤</span> by Ankit</span>
+      </footer>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+
